@@ -1720,12 +1720,17 @@ body.actor-detail-active #page-actor-detail.rc31-editing .v360-panel{
 .rc42-table-wrap{overflow:auto;margin-top:14px;border:1px solid var(--line);border-radius:14px}.rc42-table{width:100%;border-collapse:collapse;min-width:720px}.rc42-table th,.rc42-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.rc42-table th{background:var(--soft);font-size:12px}.rc42-table tr:last-child td{border-bottom:0}.rc42-cast-group+.rc42-cast-group{margin-top:20px}.rc42-cast-group h4{margin:16px 0 10px}
 @media(max-width:620px){#v331Lightbox.rc40-lightbox{padding:52px 14px}#v331Lightbox .rc40-lightbox-prev{left:10px}#v331Lightbox .rc40-lightbox-next{right:10px}}
 </style>
+<style id="rc45-performer-profile">
+body.actor-detail-active #actorPanelCareer,body.actor-detail-active #actorPanelProfile,body.actor-detail-active #actorPanelSources{width:100%!important;max-width:none!important;margin:0!important}
+.rc45-timeline{display:grid;gap:10px;margin-top:16px}.rc45-event{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}.rc45-event time{font-weight:800;color:var(--accent)}.rc45-prose{white-space:pre-wrap;line-height:1.8;padding:14px;border:1px solid var(--line);border-radius:13px}.rc45-source-list{display:grid;gap:8px}.rc45-source{padding:11px 13px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere;background:var(--soft)}
+@media(max-width:640px){.rc45-event{grid-template-columns:1fr;gap:5px}}
+</style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="返回命名工作台"><div class="logo">🎬</div><div><h1>短劇典藏庫</h1><div class="sub">Willy Soft · Short Drama Library</div></div></div>
-  <div class="badge">V3.6.0 · Beta RC44</div>
+  <div class="badge">V3.6.0</div>
 </header>
 
 
@@ -2332,19 +2337,32 @@ body.actor-detail-active #page-actor-detail.rc31-editing .v360-panel{
           <div><label class="label">本名</label><input id="actorCreateRealName" class="textbox" placeholder="例如：權睿"></div>
           <div><label class="label">性別</label><select id="actorCreateGender" class="textbox"><option value="unknown">未分類</option><option value="female">女</option><option value="male">男</option></select></div>
           <div><label class="label">身分</label><select id="actorCreateIdentity" class="textbox"><option value="actor">演員</option><option value="voice_actor">配音員</option><option value="actor_voice">演員兼配音員</option><option value="other">其他</option></select></div>
+          <div><label class="label">職業</label><input id="actorCreateOccupation" class="textbox" placeholder="例如：演員、模特"></div>
           <div><label class="label">國籍</label><input id="actorCreateNationality" class="textbox"></div>
+          <div><label class="label">英文名</label><input id="actorCreateEnglishName" class="textbox"></div>
+          <div><label class="label">民族</label><input id="actorCreateEthnicity" class="textbox"></div>
+          <div><label class="label">籍貫</label><input id="actorCreateNativePlace" class="textbox"></div>
           <div><label class="label">出生地</label><input id="actorCreateBirthplace" class="textbox"></div>
           <div><label class="label">出生日期</label><input id="actorCreateBirthDate" class="textbox" placeholder="YYYY-MM-DD"></div>
+          <div><label class="label">語言</label><input id="actorCreateLanguages" class="textbox" placeholder="以頓號或逗號分隔"></div>
           <div><label class="label">畢業院校</label><input id="actorCreateEducation" class="textbox"></div>
+          <div><label class="label">就讀科系</label><input id="actorCreateDepartment" class="textbox"></div>
           <div><label class="label">別名</label><input id="actorCreateAliases" class="textbox" placeholder="多個名稱以逗號、頓號分隔"></div>
           <div><label class="label">暱稱</label><input id="actorCreateNicknames" class="textbox" placeholder="多個暱稱以逗號、頓號分隔"></div>
           <div><label class="label">曾用名</label><input id="actorCreateFormerNames" class="textbox" placeholder="多個名稱以逗號、頓號分隔"></div>
           <div><label class="label">經紀／所屬</label><input id="actorCreateAgency" class="textbox"></div>
+          <div><label class="label">活躍年代</label><input id="actorCreateActiveYears" class="textbox" placeholder="例如：2018年至今"></div>
+          <div><label class="label">出道日期</label><input id="actorCreateDebutDate" class="textbox"></div>
+          <div><label class="label">出道作品</label><input id="actorCreateDebutWork" class="textbox"></div>
         </div>
         <h3 style="margin-top:20px">演藝資料</h3>
         <div class="actor-edit-grid">
           <div class="actor-create-span"><label class="label">代表作品</label><input id="actorCreateRepresentativeWorks" class="textbox" placeholder="多部作品以逗號、頓號分隔"></div>
           <div class="actor-create-span"><label class="label">演員介紹</label><textarea id="actorCreateBio" class="textbox" rows="6" placeholder="演員簡介、特色、經歷或備註"></textarea></div>
+          <div class="actor-create-span"><label class="label">早年經歷</label><textarea id="actorCreateEarlyLife" class="textbox" rows="4"></textarea></div>
+          <div class="actor-create-span"><label class="label">演藝經歷（每行：年份｜事件）</label><textarea id="actorCreateCareerEvents" class="textbox" rows="5"></textarea></div>
+          <div class="actor-create-span"><label class="label">待核對作品履歷（作品｜形式｜年份｜定位｜角色）</label><textarea id="actorCreateFilmographyCandidates" class="textbox" rows="5"></textarea></div>
+          <div class="actor-create-span"><label class="label">資料來源（每行一筆）</label><textarea id="actorCreateSources" class="textbox" rows="4"></textarea></div>
         </div>
       </div>
       <aside class="actor-create-side">
@@ -2378,13 +2396,20 @@ body.actor-detail-active #page-actor-detail.rc31-editing .v360-panel{
 <div><label class="label">藝名／顯示名稱</label><input id="actorDetailName" class="textbox"></div><div><label class="label">本名</label><input id="actorDetailRealName" class="textbox"></div>
 <div><label class="label">別名（逗號分隔）</label><input id="actorDetailAliases" class="textbox"></div><div><label class="label">暱稱（逗號分隔）</label><input id="actorDetailNicknames" class="textbox"></div><div><label class="label">曾用名（逗號分隔）</label><input id="actorDetailFormerNames" class="textbox"></div><div><label class="label">性別</label><select id="actorDetailGender" class="textbox"><option value="male">男</option><option value="female">女</option><option value="unknown">未分類</option></select></div>
 <div><label class="label">國籍</label><input id="actorDetailNationality" class="textbox"></div><div><label class="label">出生地</label><input id="actorDetailBirthplace" class="textbox"></div>
+<div><label class="label">英文名</label><input id="actorDetailEnglishName" class="textbox"></div><div><label class="label">民族</label><input id="actorDetailEthnicity" class="textbox"></div>
+<div><label class="label">籍貫</label><input id="actorDetailNativePlace" class="textbox"></div><div><label class="label">語言（以、分隔）</label><input id="actorDetailLanguages" class="textbox"></div>
 <div><label class="label">出生日期</label><input id="actorDetailBirthDate" type="date" class="textbox"></div><div><label class="label">職業</label><input id="actorDetailOccupation" class="textbox"></div>
-<div><label class="label">畢業院校</label><input id="actorDetailEducation" class="textbox"></div><div><label class="label">經紀／所屬</label><input id="actorDetailAgency" class="textbox"></div>
+<div><label class="label">畢業院校</label><input id="actorDetailEducation" class="textbox"></div><div><label class="label">就讀科系</label><input id="actorDetailDepartment" class="textbox"></div><div><label class="label">經紀／所屬</label><input id="actorDetailAgency" class="textbox"></div>
+<div><label class="label">活躍年代</label><input id="actorDetailActiveYears" class="textbox"></div><div><label class="label">出道日期</label><input id="actorDetailDebutDate" class="textbox"></div><div><label class="label">出道作品</label><input id="actorDetailDebutWork" class="textbox"></div>
 <div><label class="label">身分</label><select id="actorDetailIdentity" class="textbox"><option value="actor">演員</option><option value="voice_actor">配音員</option><option value="actor_voice">演員兼配音員</option><option value="other">其他</option></select></div>
 <div class="wide"><label class="label">代表作品（以、分隔）</label><input id="actorDetailRepresentativeWorks" class="textbox"></div>
-<div class="wide"><label class="label">演員介紹</label><textarea id="actorDetailBio" class="textbox" rows="4" placeholder="簡介、特色、常見戲路或其他備註"></textarea></div></div></div><label style="display:none"><input id="actorDetailFavorite" type="checkbox">最愛</label>
+<div class="wide"><label class="label">演員介紹</label><textarea id="actorDetailBio" class="textbox" rows="4" placeholder="簡介、特色、常見戲路或其他備註"></textarea></div>
+<div class="wide"><label class="label">早年經歷</label><textarea id="actorDetailEarlyLife" class="textbox" rows="4"></textarea></div>
+<div class="wide"><label class="label">演藝經歷（每行：年份｜事件）</label><textarea id="actorDetailCareerEvents" class="textbox" rows="6"></textarea></div>
+<div class="wide"><label class="label">待核對作品履歷（作品｜形式｜年份｜定位｜角色）</label><textarea id="actorDetailFilmographyCandidates" class="textbox" rows="6"></textarea></div>
+<div class="wide"><label class="label">資料來源（每行一筆）</label><textarea id="actorDetailSources" class="textbox" rows="5"></textarea></div></div></div><label style="display:none"><input id="actorDetailFavorite" type="checkbox">最愛</label>
 <div id="actorEditActions" class="v360-edit-actions"><span class="meta">頁首與此處皆可儲存修改</span><div><button id="actorEditCancel" class="ghost" type="button">取消</button><button id="actorDetailSaveBtn" class="primary" type="button">儲存修改</button></div></div>
-    <div class="v360-tabs"><button class="active" data-actor-tab="overview" type="button">👤 演員總覽</button><button data-actor-tab="works" type="button">🎞️ 參演作品</button><button data-actor-tab="images" type="button">🖼️ 人物影像</button><button data-actor-tab="partners" type="button">🤝 合作共演</button></div>
+    <div class="v360-tabs"><button class="active" data-actor-tab="overview" type="button">👤 演員總覽</button><button data-actor-tab="works" type="button">🎞️ 參演作品</button><button data-actor-tab="career" type="button">🗓️ 演藝經歷</button><button data-actor-tab="profile" type="button">📇 人物資料</button><button data-actor-tab="images" type="button">🖼️ 人物影像</button><button data-actor-tab="partners" type="button">🤝 合作共演</button><button data-actor-tab="sources" type="button">🔎 來源資訊</button></div>
     <div id="actorPanelOverview" class="v360-panel active">
       <section class="v361-overview-works">
         <div class="v361-overview-works-head">
@@ -2398,9 +2423,12 @@ body.actor-detail-active #page-actor-detail.rc31-editing .v360-panel{
         <div class="detail-block v360-profile-partners"><div class="v360-section-title"><div><h3>合作共演</h3><div class="meta"></div></div></div><div id="actorTopPartners"></div></div>
       </div>
     </div>
-    <div id="actorPanelWorks" class="v360-panel"><div id="actorWorksTable"></div></div>
+    <div id="actorPanelWorks" class="v360-panel"><div id="actorWorksTable"></div><div id="actorFilmographyCandidates"></div></div>
+    <div id="actorPanelCareer" class="v360-panel"><div class="detail-block"><h3>🗓️ 演藝經歷</h3><div id="actorEarlyLifeView"></div><div id="actorCareerTimeline"></div></div></div>
+    <div id="actorPanelProfile" class="v360-panel"><div class="detail-block"><h3>📇 完整人物資料</h3><div id="actorExtendedProfile" class="v360-profile-facts"></div></div></div>
     <div id="actorPanelImages" class="v360-panel"><div id="actorGallery" class="rc40-gallery"><div class="rc40-gallery-head"><div><h3 style="margin:0">🖼️ 人物影像</h3><div class="meta">主要肖像用於資料庫與演員陣容；其他人物寫真可點擊放大瀏覽。</div></div><div><button id="actorGalleryAdd" class="ghost" type="button">＋ 加入照片</button><input id="actorGalleryInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></div></div><div id="actorGalleryGrid" class="rc40-gallery-grid"></div></div></div>
     <div id="actorPanelPartners" class="v360-panel"><div id="actorPartnersTable"></div></div>
+    <div id="actorPanelSources" class="v360-panel"><div class="detail-block"><h3>🔎 資料來源</h3><div id="actorSourcesView"></div></div></div>
   </section>
 </section>
 
@@ -3178,6 +3206,12 @@ normalizeActor=function(input){
   nationality:String(raw.nationality||'').trim(),birthplace:String(raw.birthplace||'').trim(),
   birth_date:String(raw.birth_date||'').trim(),education:String(raw.education||'').trim(),
   occupation:String(raw.occupation||'演員').trim(),agency:String(raw.agency||'').trim(),
+  english_name:String(raw.english_name||'').trim(),ethnicity:String(raw.ethnicity||'').trim(),native_place:String(raw.native_place||'').trim(),
+  languages:Array.isArray(raw.languages)?raw.languages:[],department:String(raw.department||'').trim(),active_years:String(raw.active_years||'').trim(),
+  debut_date:String(raw.debut_date||'').trim(),debut_work:String(raw.debut_work||'').trim(),early_life:String(raw.early_life||'').trim(),
+  career_events:Array.isArray(raw.career_events)?raw.career_events.filter(Boolean).map(x=>typeof x==='string'?{year:'',event:x}:{year:String(x.year||''),event:String(x.event||'')}):[],
+  sources:Array.isArray(raw.sources)?raw.sources.filter(Boolean).map(String):[],
+  filmography_candidates:Array.isArray(raw.filmography_candidates)?raw.filmography_candidates.filter(Boolean).map(x=>typeof x==='string'?{title:x,format:'',year:'',cast_type:'',role_name:''}:{title:String(x.title||''),format:String(x.format||''),year:String(x.year||''),cast_type:String(x.cast_type||''),role_name:String(x.role_name||'')}):[],
   representative_works:Array.isArray(raw.representative_works)?raw.representative_works:[],
   former_names:Array.isArray(raw.former_names)?raw.former_names:[],
   nicknames:Array.isArray(raw.nicknames)?raw.nicknames:[],
@@ -4637,7 +4671,12 @@ function v360ToggleActorEdit(show){
   $('.rc31-actor-manage')?.removeAttribute('open');
   if(show){window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#actorDetailName')?.focus(),0)}
 }
-function v360SwitchActorTab(tab){$$('[data-actor-tab]').forEach(b=>b.classList.toggle('active',b.dataset.actorTab===tab));['works','images','partners','overview'].forEach(x=>$(`#actorPanel${x[0].toUpperCase()+x.slice(1)}`)?.classList.toggle('active',x===tab))}
+function rc45CareerLines(items){return (Array.isArray(items)?items:[]).map(x=>[x.year,x.event].filter(Boolean).join('｜')).join('\n')}
+function rc45ParseCareer(text){return String(text||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{const p=line.split(/[｜|]/);return p.length>1?{year:p.shift().trim(),event:p.join('｜').trim()}:{year:'',event:line}}).filter(x=>x.event)}
+function rc45FilmographyLines(items){return (Array.isArray(items)?items:[]).map(x=>[x.title,x.format,x.year,x.cast_type,x.role_name].map(v=>String(v||'')).join('｜')).join('\n')}
+function rc45ParseFilmography(text){return String(text||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{const p=line.split(/[｜|]/).map(x=>x.trim());return {title:p[0]||'',format:p[1]||'',year:p[2]||'',cast_type:p[3]||'',role_name:String(p[4]||'').replace(/^(?:飾|饰)\s*/,'')}}).filter(x=>x.title)}
+function rc45SourceLines(items){return (Array.isArray(items)?items:[]).join('\n')}
+function v360SwitchActorTab(tab){$$('[data-actor-tab]').forEach(b=>b.classList.toggle('active',b.dataset.actorTab===tab));['works','career','profile','images','partners','sources','overview'].forEach(x=>$(`#actorPanel${x[0].toUpperCase()+x.slice(1)}`)?.classList.toggle('active',x===tab))}
 async function v360AddActorImages(files,setFirstAsMain=false){const a=actorById(editingActorId);if(!a)return;const list=[...files];if(!list.length)return;if(!Array.isArray(a.images))a.images=[];let added=0;for(const file of list){try{const made=await v331PrepareImage(file),id=makeId('actor_image');await v331Put({id,actorId:a.id,name:file.name,type:made.blob.type,blob:made.blob,thumb:made.thumb,created_at:new Date().toISOString()});a.images.push({id,name:file.name,created_at:new Date().toISOString()});if((setFirstAsMain||!a.portrait_image_id)&&added===0)a.portrait_image_id=id;added++}catch(err){console.warn(err);showToast(`${file.name}：${err.message}`)}}saveData();v360RenderActorPortraits(a);await v360RenderActorGallery(a);renderActorPage();showToast(`已加入 ${added} 張人物影像`)}
 async function v360SetPortrait(file){return v360AddActorImages([file],true)}
 async function v360RemovePortrait(){const a=actorById(editingActorId);if(!a?.portrait_image_id)return;if(!confirm('確定取消目前主要肖像？照片仍會保留在人物影像中。'))return;a.portrait_image_id='';saveData();v360RenderActorPortraits(a);await v360RenderActorGallery(a);renderActorPage();showToast('已取消主要肖像，人物影像仍保留')}
@@ -4663,6 +4702,7 @@ function openActorDetail(actorId){
   $('#actorDetailIdentity').value=normalizeActorIdentity(a);
   $('#actorDetailAliases').value=(a.aliases||[]).join(', ');$('#actorDetailNicknames').value=(a.nicknames||[]).join(', ');$('#actorDetailFormerNames').value=(a.former_names||[]).join(', ');
   $('#actorDetailRealName').value=a.real_name||'';$('#actorDetailNationality').value=a.nationality||'';$('#actorDetailBirthplace').value=a.birthplace||'';$('#actorDetailBirthDate').value=a.birth_date||'';$('#actorDetailOccupation').value=a.occupation||'演員';$('#actorDetailEducation').value=a.education||'';$('#actorDetailAgency').value=a.agency||'';$('#actorDetailRepresentativeWorks').value=(a.representative_works||[]).join('、');$('#actorDetailBio').value=a.bio||'';
+  $('#actorDetailEnglishName').value=a.english_name||'';$('#actorDetailEthnicity').value=a.ethnicity||'';$('#actorDetailNativePlace').value=a.native_place||'';$('#actorDetailLanguages').value=(a.languages||[]).join('、');$('#actorDetailDepartment').value=a.department||'';$('#actorDetailActiveYears').value=a.active_years||'';$('#actorDetailDebutDate').value=a.debut_date||'';$('#actorDetailDebutWork').value=a.debut_work||'';$('#actorDetailEarlyLife').value=a.early_life||'';$('#actorDetailCareerEvents').value=rc45CareerLines(a.career_events);$('#actorDetailFilmographyCandidates').value=rc45FilmographyLines(a.filmography_candidates);$('#actorDetailSources').value=rc45SourceLines(a.sources);
   $('#actorDetailFavorite').checked=!!a.favorite;
   $('#actorStatWorks').textContent=works.length;
   $('#actorStatPartners').textContent=partners.length;
@@ -4682,6 +4722,12 @@ function openActorDetail(actorId){
 <div class="v360-profile-note"><span>代表作品</span><p>${esc((a.representative_works||[]).join('、')||'尚未設定代表作品。')}</p></div>
 <div class="v360-profile-note"><span>演員介紹</span><p>${esc(a.bio||'尚未填寫演員介紹。')}</p></div>
 <div class="v360-system-stats"><span>典藏資料</span><b>參演作品 ${works.length} 部</b><b>合作人物 ${partners.length} 位</b><b>最近使用 ${a.last_used?new Date(a.last_used).toLocaleDateString():'—'}</b></div>`;
+  const facts=[['英文名',a.english_name],['民族',a.ethnicity],['籍貫',a.native_place],['語言',(a.languages||[]).join('、')],['畢業院校',a.education],['就讀科系',a.department],['活躍年代',a.active_years],['出道日期',a.debut_date],['出道作品',a.debut_work],['經紀／所屬',a.agency]];
+  $('#actorExtendedProfile').innerHTML=facts.filter(x=>String(x[1]||'').trim()).map(x=>`<div class="v360-fact"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')||'<div class="meta">尚無進階人物資料</div>';
+  $('#actorEarlyLifeView').innerHTML=a.early_life?`<h4>早年經歷</h4><div class="rc45-prose">${esc(a.early_life)}</div>`:'';
+  $('#actorCareerTimeline').innerHTML=(a.career_events||[]).length?`<div class="rc45-timeline">${a.career_events.map(x=>`<div class="rc45-event"><time>${esc(x.year||'未註明年份')}</time><div>${esc(x.event||'')}</div></div>`).join('')}</div>`:'<div class="meta">尚無演藝經歷</div>';
+  $('#actorSourcesView').innerHTML=(a.sources||[]).length?`<div class="rc45-source-list">${a.sources.map(x=>`<div class="rc45-source">${/^https?:\/\//i.test(x)?`<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x)}</a>`:esc(x)}</div>`).join('')}</div>`:'<div class="meta">尚無資料來源</div>';
+  const advancedFacts=facts.some(x=>String(x[1]||'').trim());const tab=(name)=>document.querySelector(`[data-actor-tab="${name}"]`);if(tab('profile'))tab('profile').hidden=!advancedFacts;if(tab('career'))tab('career').hidden=!a.early_life&&!(a.career_events||[]).length;if(tab('sources'))tab('sources').hidden=!(a.sources||[]).length;
   v360RenderActorPortraits(a);
   v360RenderActorGallery(a);
   $('#actorOverviewWorksStrip').innerHTML=works.length?works.slice(0,4).map(w=>`<button class="v361-work-card actor-overview-work-open" data-id="${esc(w.id)}" type="button">
@@ -4706,6 +4752,7 @@ function openActorDetail(actorId){
   $$('.actor-partner-link').forEach(b=>b.addEventListener('click',()=>{const p=findActorByEquivalentName(decodeURIComponent(b.dataset.name));if(p)openActorDetail(p.id)}));
 
   $('#actorWorksTable').innerHTML=works.length?`<div class="v360-work-grid">${works.map(w=>`<article class="v360-work-card actor-work-open" data-id="${esc(w.id)}" tabindex="0"><div class="v360-work-poster"><span>🎬</span>${v317ResolveWorkHeroImage(w)?`<img data-image-id="${esc(v317ResolveWorkHeroImage(w))}" alt="${esc(w.title||'作品封面')}" hidden>`:''}</div><div class="v360-work-body"><b>${esc(w.title||'未命名作品')}</b><div class="meta" style="margin-top:5px">${esc(actorWorkCredit(w,a))}</div><div class="meta">${esc(w.work_format||'形式未設定')}${w.premiere_date?` · ${esc(w.premiere_date)}`:''}${w.episode||w.episodes?` · ${esc(w.episode||w.episodes)} 集`:''}</div></div></article>`).join('')}</div>`:'<div class="v341-empty">尚無參演作品</div>';
+  const candidates=a.filmography_candidates||[];$('#actorFilmographyCandidates').innerHTML=candidates.length?`<div class="detail-block" style="margin-top:16px"><h3>待核對作品履歷</h3><div class="meta" style="margin-bottom:10px">辨識所得但尚未連結作品資料庫，不會自動建立作品。</div><div class="rc42-table-wrap"><table class="rc42-table"><thead><tr><th>作品</th><th>形式</th><th>年份</th><th>定位</th><th>角色</th></tr></thead><tbody>${candidates.map(x=>`<tr><td>${esc(x.title||'—')}</td><td>${esc(x.format||'—')}</td><td>${esc(x.year||'—')}</td><td>${esc(x.cast_type||'—')}</td><td>${esc(x.role_name||'—')}</td></tr>`).join('')}</tbody></table></div></div>`:'';
   v360HydrateWorkPosters('#actorWorksTable');
   $$('.actor-work-open').forEach(b=>b.addEventListener('click',()=>openWorkFromActor(b.dataset.id)));
 
@@ -4725,6 +4772,7 @@ function saveActorDetail(){
   fresh.identity=$('#actorDetailIdentity').value||'actor';
   fresh.aliases=$('#actorDetailAliases').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);fresh.nicknames=$('#actorDetailNicknames').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);fresh.former_names=$('#actorDetailFormerNames').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
   fresh.stage_name=newName;fresh.real_name=$('#actorDetailRealName').value.trim();fresh.nationality=$('#actorDetailNationality').value.trim();fresh.birthplace=$('#actorDetailBirthplace').value.trim();fresh.birth_date=$('#actorDetailBirthDate').value;fresh.occupation=$('#actorDetailOccupation').value.trim()||'演員';fresh.education=$('#actorDetailEducation').value.trim();fresh.agency=$('#actorDetailAgency').value.trim();fresh.representative_works=$('#actorDetailRepresentativeWorks').value.split(/[、,，\n]+/).map(x=>x.trim()).filter(Boolean);fresh.bio=$('#actorDetailBio').value.trim();
+  fresh.english_name=$('#actorDetailEnglishName').value.trim();fresh.ethnicity=$('#actorDetailEthnicity').value.trim();fresh.native_place=$('#actorDetailNativePlace').value.trim();fresh.languages=actorSmartList($('#actorDetailLanguages').value);fresh.department=$('#actorDetailDepartment').value.trim();fresh.active_years=$('#actorDetailActiveYears').value.trim();fresh.debut_date=$('#actorDetailDebutDate').value.trim();fresh.debut_work=$('#actorDetailDebutWork').value.trim();fresh.early_life=$('#actorDetailEarlyLife').value.trim();fresh.career_events=rc45ParseCareer($('#actorDetailCareerEvents').value);fresh.filmography_candidates=rc45ParseFilmography($('#actorDetailFilmographyCandidates').value);fresh.sources=$('#actorDetailSources').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
   fresh.favorite=$('#actorDetailFavorite').checked;
   saveData();renderActorPage();renderQuickActors();openActorDetail(fresh.id);showToast('演員資料已儲存');
 }
@@ -4780,7 +4828,7 @@ async function rc39SaveWorkSmartImages(w){
   let added=0;for(const item of rc39SmartImages.work){const made=await v331PrepareImage(item.file),id=makeId('image');await v331Put({id,workId:w.id,name:item.file.name,type:made.blob.type,blob:made.blob,thumb:made.thumb,created_at:new Date().toISOString()});w.images.push({id,role:item.primary?'poster':'still',name:item.file.name,note:'',created_at:new Date().toISOString()});if(item.primary)w.poster_image_id=id;added++}return added;
 }
 function actorCreateClear(){
- ['Name','RealName','Nationality','Birthplace','BirthDate','Education','Aliases','Nicknames','FormerNames','Agency','RepresentativeWorks','Bio'].forEach(k=>{const e=$('#actorCreate'+k);if(e)e.value=''});
+ ['Name','RealName','Occupation','Nationality','EnglishName','Ethnicity','NativePlace','Birthplace','BirthDate','Languages','Education','Department','Aliases','Nicknames','FormerNames','Agency','ActiveYears','DebutDate','DebutWork','RepresentativeWorks','Bio','EarlyLife','CareerEvents','FilmographyCandidates','Sources'].forEach(k=>{const e=$('#actorCreate'+k);if(e)e.value=''});
  $('#actorCreateGender').value='unknown';$('#actorCreateIdentity').value='actor';
 }
 function openActorCreatePage(){actorCreateClear();switchPage('actor-create');setTimeout(()=>$('#actorCreateName')?.focus(),30)}
@@ -4788,9 +4836,10 @@ async function saveActorCreate(){
  const name=canonicalActorName($('#actorCreateName').value);if(!name){showToast('請輸入主要顯示名');$('#actorCreateName').focus();return}
  const same=actors.filter(a=>sameActorName(a.name,name));
  if(same.length&&!confirm(`演員資料庫已有 ${same.length} 位名稱為「${name}」的演員。\n\n若這是另一位同名演員，可以繼續建立；若是同一人，建議取消並編輯既有演員。\n\n仍要建立新的獨立演員嗎？`))return;
- const a={id:makeId('actor'),name,stage_name:name,real_name:$('#actorCreateRealName').value.trim(),gender:$('#actorCreateGender').value,identity:$('#actorCreateIdentity').value,use_count:0,last_used:null,favorite:false,
+ const a={id:makeId('actor'),name,stage_name:name,real_name:$('#actorCreateRealName').value.trim(),gender:$('#actorCreateGender').value,identity:$('#actorCreateIdentity').value,occupation:$('#actorCreateOccupation').value.trim()||'演員',use_count:0,last_used:null,favorite:false,
  aliases:actorSmartList($('#actorCreateAliases').value),nicknames:actorSmartList($('#actorCreateNicknames').value),former_names:actorSmartList($('#actorCreateFormerNames').value),
  nationality:$('#actorCreateNationality').value.trim(),birthplace:$('#actorCreateBirthplace').value.trim(),birth_date:$('#actorCreateBirthDate').value.trim(),education:$('#actorCreateEducation').value.trim(),
+ english_name:$('#actorCreateEnglishName').value.trim(),ethnicity:$('#actorCreateEthnicity').value.trim(),native_place:$('#actorCreateNativePlace').value.trim(),languages:actorSmartList($('#actorCreateLanguages').value),department:$('#actorCreateDepartment').value.trim(),active_years:$('#actorCreateActiveYears').value.trim(),debut_date:$('#actorCreateDebutDate').value.trim(),debut_work:$('#actorCreateDebutWork').value.trim(),early_life:$('#actorCreateEarlyLife').value.trim(),career_events:rc45ParseCareer($('#actorCreateCareerEvents').value),filmography_candidates:rc45ParseFilmography($('#actorCreateFilmographyCandidates').value),sources:$('#actorCreateSources').value.split(/\n+/).map(x=>x.trim()).filter(Boolean),
  agency:$('#actorCreateAgency').value.trim(),representative_works:actorSmartList($('#actorCreateRepresentativeWorks').value),bio:$('#actorCreateBio').value.trim(),recognition_meta:{}};
  actors.push(a);let imageAdded=0;try{imageAdded=await rc39SaveActorSmartImage(a)}catch(err){console.warn(err);showToast('演員已建立，但圖片處理失敗')}
  saveData();renderActorPage();renderQuickActors();renderSystemPage();editingActorId=a.id;openActorDetail(a.id);rc39ClearSmartImages('actor');showToast(imageAdded?'演員與肖像已建立':'演員已建立');
@@ -4804,10 +4853,10 @@ function openActorCreateSmart(){
  $('#actorSmartPasteModal').style.display='flex';$('#actorSmartPasteModal').setAttribute('aria-hidden','false');
 }
 function applyActorSmartToCreate(){
- const p=actorSmartParsed||{}, map={stage_name:'Name',real_name:'RealName',nationality:'Nationality',birthplace:'Birthplace',birth_date:'BirthDate',education:'Education',aliases:'Aliases',nicknames:'Nicknames',former_names:'FormerNames',agency:'Agency',representative_works:'RepresentativeWorks',bio:'Bio'};
- Object.entries(map).forEach(([k,s])=>{if(p[k]!=null){const v=Array.isArray(p[k])?p[k].map(actorSmartTraditional).join('、'):actorSmartTraditional(p[k]);$('#actorCreate'+s).value=v}});
+ const p=actorSmartParsed||{}, map={stage_name:'Name',real_name:'RealName',english_name:'EnglishName',occupation:'Occupation',nationality:'Nationality',ethnicity:'Ethnicity',native_place:'NativePlace',birthplace:'Birthplace',birth_date:'BirthDate',languages:'Languages',education:'Education',department:'Department',aliases:'Aliases',nicknames:'Nicknames',former_names:'FormerNames',agency:'Agency',active_years:'ActiveYears',debut_date:'DebutDate',debut_work:'DebutWork',representative_works:'RepresentativeWorks',bio:'Bio',early_life:'EarlyLife',career_events:'CareerEvents',filmography_candidates:'FilmographyCandidates',sources:'Sources'};
+ Object.entries(map).forEach(([k,s])=>{if(p[k]!=null){let v;if(k==='career_events')v=rc45CareerLines(p[k]);else if(k==='filmography_candidates')v=rc45FilmographyLines(p[k]);else if(Array.isArray(p[k]))v=p[k].map(actorSmartTraditional).join(k==='sources'?'\n':'、');else v=actorSmartTraditional(p[k]);const el=$('#actorCreate'+s);if(el)el.value=v}});
  if(p.gender)$('#actorCreateGender').value=p.gender;
- if(p.occupation)$('#actorCreateIdentity').value=/配音/.test(String(p.occupation))?'voice_actor':'actor';
+ if(p.identity)$('#actorCreateIdentity').value=p.identity;else if(p.occupation)$('#actorCreateIdentity').value=/配音/.test(String(p.occupation))?'voice_actor':'actor';
  actorCreateSmartMode=false;closeActorSmartPaste();showToast('辨識資料已帶入新增演員表單');
 }
 
@@ -4815,24 +4864,40 @@ function applyActorSmartToCreate(){
 
 const ACTOR_STANDARD_FORMAT=`藝名：
 本名：
+英文名：
 別名：
 曾用名：
 暱稱：
 性別：
+身分：
 國籍：
+民族：
+籍貫：
 出生地：
 出生日期：
+語言：
 畢業院校：
+就讀科系：
 職業：
 經紀／所屬：
+活躍年代：
+出道日期：
+出道作品：
 代表作品：
-人物介紹：`;
+人物介紹：
+早年經歷：
+演藝經歷：
+  年份｜事件
+參演作品：
+  作品名稱｜作品形式｜年份｜演出定位｜飾 角色名
+資料來源：
+  來源名稱或網址`;
 
-const ACTOR_AI_CLEAN_PROMPT=`你是「短劇典藏庫｜人物資料辨識助手」。
+const ACTOR_AI_CLEAN_PROMPT=`你是一位專業的「影視人物資料庫管理員」，能整理演員、配音員、導演、編劇、主持人及其他影視從業人員資料。
 
-我會貼上來自百度百科、抖音、小紅書、微博、短劇平台、搜尋結果或其他網站的人物資料。原始內容可能格式混亂、簡繁混合、有廣告文字、參考資料標記、重複資訊或缺少部分欄位。
+我會提供人物姓名、已知線索，或貼上來自百科、社群、影視平台、搜尋結果及其他網站的人物資料。若只有姓名與線索，請先聯網交叉查證；若已有原始資料，仍須檢查是否混入同名人物。原始內容可能格式混亂、簡繁混合、有廣告文字、參考資料標記、重複資訊或缺少部分欄位。
 
-請將內容整理為「短劇典藏庫人物辨識格式」。
+請將內容整理為「影視人物標準辨識格式」。
 
 規則：
 1. 所有簡體中文轉為繁體中文。
@@ -4847,6 +4912,12 @@ const ACTOR_AI_CLEAN_PROMPT=`你是「短劇典藏庫｜人物資料辨識助手
 10. 人物介紹可以整理語句，但不得加入原資料沒有的事實。
 11. 移除網站導覽、廣告、參考資料編號等無關內容。
 12. 只輸出以下格式，不要另外解說。
+13. 年齡不得保存，僅輸出出生日期；星座可由日期計算，不必輸出。
+14. 出生地與籍貫、藝名與本名、別名與暱稱必須分開，不可混用。
+15. 參演作品須分開作品名稱、作品形式、年份、演出定位與角色名；查無可靠資料的部分留空。
+16. 演藝經歷按「年份｜事件」逐行輸出；不得把作品首播日期誤認為人物出生日期。
+17. 網站引用編號、Markdown連結標記與廣告文字不得混入正式欄位；來源網址只放在資料來源。
+18. 必須使用出生日期、出生地、院校、經紀公司、作品與角色等線索核對人物身分；不得把同名演員或網紅資料混合。
 
 ${ACTOR_STANDARD_FORMAT}
 
@@ -4857,6 +4928,7 @@ ${ACTOR_STANDARD_FORMAT}
 並簡短列出衝突內容。`;
 
 let actorSmartGuideMode='';
+function rc45ActorPromptText(){const a=actorCreateSmartMode?null:actorById(editingActorId);const clues=a?`\n【目前待查人物】\n人物姓名：${a.name}\n已知本名：${a.real_name||'尚未確認'}\n已知出生日期：${a.birth_date||'尚未確認'}\n已知代表作品：${(a.representative_works||[]).join('、')||'尚未確認'}\n`:'';return ACTOR_AI_CLEAN_PROMPT.replace('\n\n我會提供',`${clues}\n我會提供`)}
 function showActorSmartGuide(mode){
  const guide=$('#actorSmartGuide');
  if(actorSmartGuideMode===mode && guide && !guide.hidden){
@@ -4864,8 +4936,8 @@ function showActorSmartGuide(mode){
  }
  actorSmartGuideMode=mode;
  const isPrompt=mode==='prompt';
- $('#actorSmartGuideTitle').textContent=isPrompt?'AI 整理提示詞':'短劇典藏庫人物標準辨識格式';
- $('#actorSmartGuideText').textContent=isPrompt?ACTOR_AI_CLEAN_PROMPT:ACTOR_STANDARD_FORMAT;
+ $('#actorSmartGuideTitle').textContent=isPrompt?'AI 整理提示詞':'影視人物標準辨識格式';
+ $('#actorSmartGuideText').textContent=isPrompt?rc45ActorPromptText():ACTOR_STANDARD_FORMAT;
  $('#actorSmartGuide').hidden=false;
 }
 async function copyActorSmartGuide(){
@@ -4880,9 +4952,9 @@ async function copyActorSmartGuide(){
 }
 
 const ACTOR_SMART_FIELDS=[
- ['stage_name','藝名'],['real_name','本名'],['aliases','別名'],['nicknames','暱稱'],['former_names','曾用名'],
- ['gender','性別'],['nationality','國籍'],['birthplace','出生地'],['birth_date','出生日期'],
- ['education','畢業院校'],['occupation','職業'],['agency','經紀／所屬'],['representative_works','代表作品'],['bio','人物介紹']
+ ['stage_name','藝名'],['real_name','本名'],['english_name','英文名'],['aliases','別名'],['nicknames','暱稱'],['former_names','曾用名'],
+ ['gender','性別'],['identity','身分'],['nationality','國籍'],['ethnicity','民族'],['native_place','籍貫'],['birthplace','出生地'],['birth_date','出生日期'],['languages','語言'],
+ ['education','畢業院校'],['department','就讀科系'],['occupation','職業'],['agency','經紀／所屬'],['active_years','活躍年代'],['debut_date','出道日期'],['debut_work','出道作品'],['representative_works','代表作品'],['bio','人物介紹'],['early_life','早年經歷'],['career_events','演藝經歷'],['filmography_candidates','參演作品'],['sources','資料來源']
 ];
 let actorSmartParsed=null;
 
@@ -4910,34 +4982,51 @@ function parseActorSmartText(input){
  const labels={
   stage_name:['藝名／顯示名稱','藝名/顯示名稱','藝名','主要姓名','顯示名稱'],
   real_name:['本名','原名','真名'],
+  english_name:['英文名','英語名','英语名','外文名'],
   aliases:['別名','其他名稱'],
   nicknames:['暱稱','綽號'],
   former_names:['曾用名','舊名'],
   gender:['性別'],
+  identity:['身分','身份'],
   nationality:['國籍'],
-  birthplace:['出生地','出生地點','籍貫'],
+  ethnicity:['民族'],
+  native_place:['籍貫'],
+  birthplace:['出生地','出生地點'],
   birth_date:['出生日期','生日'],
+  languages:['語言','使用語言'],
   education:['畢業院校','院校','學校'],
+  department:['就讀科系','科系','專業'],
   occupation:['職業'],
   agency:['經紀公司','所屬公司','經紀／所屬','經紀/所屬'],
   representative_works:['代表作品','代表作'],
-  bio:['人物介紹','人物簡介','簡介']
+  active_years:['活躍年代','活躍年份'],
+  debut_date:['出道日期','出道時間'],
+  debut_work:['出道作品'],
+  bio:['人物介紹','人物簡介','簡介'],
+  early_life:['早年經歷'],
+  career_events:['演藝經歷'],
+  filmography_candidates:['參演作品','作品履歷'],
+  sources:['資料來源','來源資訊']
  };
  const labelToKey=[];
  Object.entries(labels).forEach(([k,arr])=>arr.forEach(label=>labelToKey.push([label,k])));
  labelToKey.sort((a,b)=>b[0].length-a[0].length);
 
- const lines=text.split('\n').map(x=>x.trim()).filter(Boolean);
+ const lines=text.split('\n').map(x=>x.trim()).filter(Boolean);let smartSection='';
  for(const rawLine of lines){
-   const line=rawLine.replace(/^[*•·\-]\s*/,'').trim();
+   const line=rawLine.replace(/^[*•·\-]\s*/,'').replace(/\*\*/g,'').replace(/\s*\(\s*\[[^\]]+\]\(.*\)\s*\)\s*$/,'').trim();let matched=false;
    for(const [label,key] of labelToKey){
      // 支援：欄位：值 / 欄位:值 / 欄位 值 / 欄位　值
-     if(line===label) continue;
+     if(line===label||line===label+'：'||line===label+':'){if(['career_events','filmography_candidates','sources'].includes(key))smartSection=key;matched=true;break}
      if(line.startsWith(label)){
        let value=line.slice(label.length).replace(/^[\s　：:＝=]+/,'').trim();
-       if(value){r[key]=value;break}
+       if(value){r[key]=value;smartSection='';matched=true;break}
      }
    }
+   if(matched)continue;
+   if(smartSection==='career_events'){const p=line.split(/[｜|]/).map(x=>x.trim());if(p.length>=2){(r.career_events||(r.career_events=[])).push({year:p.shift(),event:p.join('｜')})}continue}
+   if(smartSection==='filmography_candidates'){const p=line.split(/[｜|]/).map(x=>x.trim());if(p.length>=2){(r.filmography_candidates||(r.filmography_candidates=[])).push({title:p[0]||'',format:p[1]||'',year:p[2]||'',cast_type:p[3]||'',role_name:String(p[4]||'').replace(/^(?:飾|饰)\s*/, '')})}continue}
+   if(smartSection==='sources'){(r.sources||(r.sources=[])).push(line);continue}
  }
  // 一般介紹文字 fallback：日期必須緊鄰「出生」語意，禁止拿演藝經歷中的任意日期當生日。
  if(!r.birth_date){const m=text.match(/(?:出生日期|出生於|出生于)[ \t　]*[為是：:]*[ \t　]*((?:19|20)\d{2}[ \t　]*[年\/\-.][ \t　]*\d{1,2}[ \t　]*[月\/\-.][ \t　]*\d{1,2}[ \t　]*日?)/);if(m)r.birth_date=m[1]}
@@ -4949,14 +5038,15 @@ function parseActorSmartText(input){
  if(!r.real_name){const m=text.match(/(?:本名|原名)[為是：: \t　]+([^，。；;\n]+)/);if(m)r.real_name=m[1].trim()}
  if(!r.stage_name){const m=text.match(/(?:藝名)[為是：: \t　]+([^，。；;\n]+)/);if(m)r.stage_name=m[1].trim()}
 
- ['aliases','nicknames','former_names','representative_works'].forEach(k=>{
+ ['aliases','nicknames','former_names','representative_works','languages','sources'].forEach(k=>{
    if(r[k]!=null) r[k]=actorSmartList(actorSmartTraditional(r[k]));
  });
- ['stage_name','real_name','nationality','birthplace','education','occupation','agency','bio'].forEach(k=>{
+ ['stage_name','real_name','english_name','nationality','ethnicity','native_place','birthplace','education','department','occupation','agency','active_years','debut_date','debut_work','bio','early_life'].forEach(k=>{
    if(r[k]!=null) r[k]=actorSmartTraditional(r[k]).replace(/^[《》]|[《》]$/g,'').trim();
  });
  if(r.birth_date)r.birth_date=actorSmartDate(r.birth_date);
  if(r.gender)r.gender=/女/.test(r.gender)?'female':/男/.test(r.gender)?'male':'unknown';
+ if(r.identity)r.identity=/演員兼配音|演员兼配音/.test(r.identity)?'actor_voice':/配音|聲優|声优/.test(r.identity)?'voice_actor':/演員|演员/.test(r.identity)?'actor':'other';
  r._warnings=[];r._suspect_fields=[];
  const current=!actorCreateSmartMode?actorById(editingActorId):null;
  // 編輯既有演員時，若整理結果只把目前公開姓名塞進「本名」，視為欄位錯置，不准寫入本名。
@@ -4977,11 +5067,14 @@ function parseActorSmartText(input){
  return r;
 }
 function actorSmartDisplay(k,v){
+ if(k==='career_events'&&Array.isArray(v))return v.map(x=>`${x.year||''}｜${x.event||''}`).join('；')||'—';
+ if(k==='filmography_candidates'&&Array.isArray(v))return v.map(x=>`${x.title||''}｜${x.format||''}｜${x.year||''}｜${x.cast_type||''}｜${x.role_name||''}`).join('；')||'—';
  if(Array.isArray(v))return v.join('、')||'—';
  if(k==='gender')return v==='female'?'女':v==='male'?'男':v==='unknown'?'未分類':'—';
+ if(k==='identity')return actorIdentityLabel(v);
  return String(v||'—');
 }
-function actorSmartEmpty(v){return Array.isArray(v)?!v.length:!String(v||'').trim()}
+function actorSmartEmpty(v){return Array.isArray(v)?!v.length:!String(v||'').trim()||/^未知$/.test(String(v).trim())}
 function actorSmartCurrentValue(a,k){
  if(k==='stage_name')return a.stage_name||a.name||'';
  return a[k];
@@ -5067,13 +5160,15 @@ async function applyActorSmart(mode){
        a=actorById(editingActorId)||findActorByEquivalentName(nn)||a;
      }
      a.stage_name=nn||a.name; changed++;
+   }else if(k==='career_events'||k==='filmography_candidates'){
+     const old=Array.isArray(a[k])?a[k]:[],all=[...old,...(Array.isArray(v)?v:[])],seen=new Set();a[k]=all.filter(x=>{const key=JSON.stringify(x);if(seen.has(key))return false;seen.add(key);return true});changed++;
    }else{
      a[k]=Array.isArray(v)?[...new Set([...(Array.isArray(a[k])?a[k]:[]),...v.map(actorSmartTraditional)])]:actorSmartTraditional(v);
      if(k==='gender')a[k]=v; // gender 已是 enum，不做中文字轉換
      changed++;
    }
  }
- a.recognition_meta={schema:'short-drama-actor-recognition',version:'1.1',method:'smart_paste',traditionalized:true,updated_at:new Date().toISOString()};
+ a.recognition_meta={schema:'willy-performer-recognition',version:'2.0',method:'smart_paste',traditionalized:true,updated_at:new Date().toISOString()};
  let imageAdded=0;try{imageAdded=await rc39SaveActorSmartImage(a)}catch(err){console.warn(err);showToast('文字已套用，但圖片處理失敗')}
  saveData();renderActorPage();renderQuickActors();openActorDetail(a.id);closeActorSmartPaste();rc39ClearSmartImages('actor');
  showToast(`${mode==='blank'?`已補入 ${changed} 個空白欄位`:`已套用 ${changed} 個勾選欄位`}${imageAdded?`，並加入 ${imageAdded} 張人物影像`:''}`);
