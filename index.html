@@ -2007,6 +2007,7 @@ body.actor-detail-active #actorPanelCareer,body.actor-detail-active #actorPanelP
       <button type="button" data-work-view-tab="cast">👥 演員角色</button>
       <button type="button" data-work-view-tab="production">🎬 製作資料</button>
       <button type="button" data-work-view-tab="broadcast">📡 播映資訊</button>
+      <button type="button" data-work-view-tab="rankings">🏆 榜單成績</button>
       <button type="button" data-work-view-tab="relations">🔗 作品關聯</button>
       <button type="button" data-work-view-tab="media">▶️ 影音播放</button>
       <button type="button" data-work-view-tab="images">🖼️ 封面／劇照</button>
@@ -2076,6 +2077,7 @@ body.actor-detail-active #actorPanelCareer,body.actor-detail-active #actorPanelP
     <div id="workViewPanel-cast" class="work-view-panel"><div class="detail-block"><div class="dialog-head"><div><h3 style="margin:0">👥 演員與角色</h3><div class="meta">依演出定位分組；點擊演員可前往人物檔案，點擊角色可查看完整介紹。</div></div></div><div id="rc42CastGroups"></div></div></div>
     <div id="workViewPanel-production" class="work-view-panel"><div class="detail-block"><h3>🎬 製作資料</h3><div id="rc42ProductionView" class="detail-view-list"></div></div></div>
     <div id="workViewPanel-broadcast" class="work-view-panel"><div class="detail-block"><div class="dialog-head"><div><h3 style="margin:0">📡 播映資訊</h3><div class="meta">同一作品可保存不同地區、平台、頻道及播出批次。</div></div></div><div id="rc42BroadcastView"></div></div></div>
+    <div id="workViewPanel-rankings" class="work-view-panel"><div class="detail-block"><div class="dialog-head"><div><h3 style="margin:0">🏆 榜單成績</h3><div class="meta">榜單名次與播映資訊分開保存；同一天可記錄多個榜單或分類成績。</div></div></div><div id="rc46RankingView"></div></div></div>
 
     <div id="workViewPanel-relations" class="work-view-panel">
       <div class="detail-block">
@@ -2296,6 +2298,10 @@ body.actor-detail-active #actorPanelCareer,body.actor-detail-active #actorPanelP
           <label class="label">播映紀錄</label>
           <textarea id="workEditBroadcastRecords" class="textbox note-area" style="min-height:150px" placeholder="每行一筆：地區｜平台／頻道｜開始日期｜結束日期｜播出方式&#10;中國大陸｜騰訊視頻｜2023-06-02｜2023-06-20｜網路首播"></textarea>
           <div class="meta" style="margin-top:7px">使用全形或半形直線分隔；儲存後會轉為結構化播映紀錄。</div>
+          <div style="height:18px"></div>
+          <div class="dialog-head"><div><label class="label">🏆 榜單成績</label><div class="meta">每行一筆：地區｜榜單平台｜榜單名稱｜統計日期｜名次｜成績數值｜備註｜資料來源</div></div><button id="rc46MigrateRankings" class="ghost" type="button">從播映紀錄辨識移入</button></div>
+          <textarea id="workEditRankingRecords" class="textbox note-area" style="min-height:170px" placeholder="中國｜DataEye｜短劇熱力榜｜2024年12月29日｜第9名｜｜短劇端原生熱播榜第18名｜"></textarea>
+          <div class="meta" style="margin-top:7px">榜單資料不再寫入「播出方式」。移入舊資料前會先詢問，未辨識的播映紀錄保持不變。</div>
         </div>
         <div class="detail-block v280-panel" data-panel="notes">
         <h3>備註</h3>
@@ -4068,7 +4074,7 @@ function populateActorSelect(select){
 let viewingWorkId=null;
 
 function switchWorkViewTab(tab){
-  const target=['basic','cast','production','broadcast','relations','media','images','source'].includes(tab)?tab:'basic';
+  const target=['basic','cast','production','broadcast','rankings','relations','media','images','source'].includes(tab)?tab:'basic';
   $$('#workViewTabs [data-work-view-tab]').forEach(btn=>{
     btn.classList.toggle('active',btn.dataset.workViewTab===target);
   });
@@ -4087,11 +4093,38 @@ function rc42ParseBroadcastLines(text){
     return {region:p[0]||'',channel:p[1]||'',start_date:p[2]||'',end_date:p[3]||'',mode:p.slice(4).join('｜')||''};
   }).filter(r=>r.region||r.channel||r.start_date||r.mode);
 }
+function rc46RankingLines(records){
+  return (Array.isArray(records)?records:[]).map(r=>[r.region,r.platform,r.chart_name,r.stat_date,r.rank,r.value,r.note,r.source].map(x=>String(x||'').trim()).join('｜')).join('\n');
+}
+function rc46ParseRankingLines(text){
+  return String(text||'').split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>{
+    const p=line.split(/[｜|]/).map(x=>x.trim());
+    return {region:p[0]||'',platform:p[1]||'',chart_name:p[2]||'',stat_date:p[3]||'',rank:p[4]||'',value:p[5]||'',note:p[6]||'',source:p.slice(7).join('｜')||''};
+  }).filter(r=>r.platform||r.chart_name||r.stat_date||r.rank||r.value);
+}
+function rc46RankingKey(r){return [r.region,r.platform,r.chart_name,r.stat_date,r.rank,r.value].map(x=>String(x||'').trim().toLowerCase()).join('|')}
+function rc46MergeRankings(a,b){const seen=new Set();return [...(a||[]),...(b||[])].filter(r=>{const k=rc46RankingKey(r);if(!k||seen.has(k))return false;seen.add(k);return true})}
+function rc46RankingFromBroadcast(r){
+  const hay=[r.channel,r.mode].filter(Boolean).join('｜');
+  if(!/(?:榜|排行|排名|第\s*\d+\s*名)/.test(hay))return [];
+  const platform=/DataEye/i.test(hay)?'DataEye':String(r.channel||'').split(/[：:｜|]/)[0].trim();
+  const pieces=hay.split(/[，,；;]/).map(x=>x.trim()).filter(Boolean),out=[];
+  pieces.forEach(piece=>{
+    const m=piece.match(/(.{0,40}?(?:榜|排行|排名))?\s*(?:第)?\s*(\d+)\s*名/);
+    if(!m)return;
+    let chart=String(m[1]||r.channel||'').replace(/^DataEye\s*/i,'').replace(/[：:｜|]+$/,'').trim();
+    if(!chart||chart===platform)chart='綜合榜單';
+    out.push({region:r.region||'',platform,chart_name:chart,stat_date:r.start_date||r.end_date||'',rank:`第${m[2]}名`,value:'',note:'由舊播映資訊辨識移入',source:''});
+  });
+  return out;
+}
 function rc42RenderWorkDetails(w){
   const production=[['製作國家／地區',w.country],['語言',w.language],['字幕',w.subtitles],['原著',w.originalTitle||w.original_work],['原作者',w.originalAuthor||w.original_author],['編劇',w.screenwriter],['導演',w.directors],['監製',w.producers],['製作公司',w.production_company],['出品公司',w.producing_company],['拍攝地點',w.filming_location],['開機日期',w.production_start],['殺青日期',w.production_end]].filter(x=>String(x[1]||'').trim());
   const ph=$('#rc42ProductionView');if(ph)ph.innerHTML=production.length?production.map(x=>`<div class="k">${esc(x[0])}</div><div class="v">${esc(x[1])}</div>`).join(''):'<div class="meta">尚無製作資料</div>';
   const records=Array.isArray(w.broadcast_records)?w.broadcast_records:[];const bh=$('#rc42BroadcastView');
   if(bh)bh.innerHTML=records.length?`<div class="rc42-table-wrap"><table class="rc42-table"><thead><tr><th>地區</th><th>平台／頻道</th><th>開始日期</th><th>結束日期</th><th>播出方式</th></tr></thead><tbody>${records.map(r=>`<tr><td>${esc(r.region||'—')}</td><td>${esc(r.channel||'—')}</td><td>${esc(r.start_date||'—')}</td><td>${esc(r.end_date||'—')}</td><td>${esc(r.mode||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="meta">尚無播映紀錄</div>';
+  const rankings=Array.isArray(w.ranking_records)?w.ranking_records:[],rh=$('#rc46RankingView');
+  if(rh)rh.innerHTML=rankings.length?`<div class="rc42-table-wrap"><table class="rc42-table"><thead><tr><th>地區</th><th>榜單平台</th><th>榜單名稱</th><th>統計日期</th><th>名次</th><th>成績數值</th><th>備註</th><th>資料來源</th></tr></thead><tbody>${rankings.map(r=>`<tr><td>${esc(r.region||'—')}</td><td>${esc(r.platform||'—')}</td><td>${esc(r.chart_name||'—')}</td><td>${esc(r.stat_date||'—')}</td><td><strong>${esc(r.rank||'—')}</strong></td><td>${esc(r.value||'—')}</td><td>${esc(r.note||'—')}</td><td>${/^https?:\/\//i.test(r.source||'')?`<a href="${esc(r.source)}" target="_blank" rel="noopener">開啟來源</a>`:esc(r.source||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="meta">尚無榜單成績</div>';
   const actors=getWorkActors(w),groups=[['領銜／主要演員',actors.filter(a=>/主角|領銜|主演/.test((rc19CastMetaFor(w,a)||{}).cast_type||''))],['其他／客串演員',actors.filter(a=>!/主角|領銜|主演/.test((rc19CastMetaFor(w,a)||{}).cast_type||''))]];const ch=$('#rc42CastGroups');
   if(ch)ch.innerHTML=actors.length?groups.filter(g=>g[1].length).map(g=>`<section class="rc42-cast-group"><h4>${g[0]} <span class="meta">${g[1].length} 位</span></h4><div class="rc29-cast-grid">${g[1].map(a=>rc29OverviewCastCard(w,a)).join('')}</div></section>`).join(''):'<div class="meta">尚未建立演員與角色資料</div>';
   if(ch){v360HydrateActorImages(ch);$$('.view-actor-link',ch).forEach(b=>b.addEventListener('click',()=>openActorDetail(b.dataset.id)));$$('.rc30-role-open',ch).forEach(b=>b.addEventListener('click',()=>{const a=actorById(b.dataset.id);if(a)rc30ShowRoleDetail(w,a)}));}
@@ -4374,6 +4407,7 @@ function openWorkDetail(workId=null){
   $('#workEditFinaleDate').value=w?.finale_date||'';
   $('#workEditBroadcastCountry').value=w?.broadcast_country||'';
   $('#workEditBroadcastRecords').value=rc42BroadcastLines(w?.broadcast_records);
+  $('#workEditRankingRecords').value=rc46RankingLines(w?.ranking_records);
   $('#workEditFilingDate').value=w?.filing_date||'';
   $('#workEditProducingCompany').value=w?.producing_company||'';
   $('#workEditContractorCompany').value=w?.contractor_company||'';
@@ -4591,6 +4625,7 @@ function saveWorkDetail(){
   w.finale_date=$('#workEditFinaleDate').value.trim();
   w.broadcast_country=$('#workEditBroadcastCountry').value.trim();
   w.broadcast_records=rc42ParseBroadcastLines($('#workEditBroadcastRecords').value);
+  w.ranking_records=rc46ParseRankingLines($('#workEditRankingRecords').value);
   w.filing_date=$('#workEditFilingDate').value.trim();
   w.producing_company=$('#workEditProducingCompany').value.trim();
   w.contractor_company=$('#workEditContractorCompany').value.trim();
@@ -5336,7 +5371,7 @@ function splitSmartList(v){
   return String(v||'').split(/[、,，;；／/]+/).map(x=>x.trim()).filter(Boolean);
 }
 function parseSmartWorkText(text){
-  const result={heading:'',title:'',aliases:'',work_type:'',work_format:'',cast_role:'',tags:[],original_work:'',original_author:'',creation_source:'',screenwriter:'',production_company:'',producing_company:'',contractor_company:'',filing_date:'',filing_title:'',filing_number:'',synopsis:'',actors:[],cast_entries:[],character_bios:{},platform:'',premiere_date:'',episode_duration:'',episode:'',episode_note:'',seasons:[],country:'',language:'',subtitles:'',directors:'',producers:'',filming_location:'',production_start:'',production_end:'',finale_date:'',broadcast_country:'',broadcast_records:[]};
+  const result={heading:'',title:'',aliases:'',work_type:'',work_format:'',cast_role:'',tags:[],original_work:'',original_author:'',creation_source:'',screenwriter:'',production_company:'',producing_company:'',contractor_company:'',filing_date:'',filing_title:'',filing_number:'',synopsis:'',actors:[],cast_entries:[],character_bios:{},platform:'',premiere_date:'',episode_duration:'',episode:'',episode_note:'',seasons:[],country:'',language:'',subtitles:'',directors:'',producers:'',filming_location:'',production_start:'',production_end:'',finale_date:'',broadcast_country:'',broadcast_records:[],ranking_records:[]};
   const clean=s=>String(s||'').replace(/\*\*/g,'').replace(/\s*\(\s*\[[^\]]+\]\(.*\)\s*\)\s*$/,'').replace(/\s*\[[\d]+\]\s*$/,'').trim();
   let smartSection='';
   String(text||'').split(/\r?\n/).forEach(raw=>{
@@ -5354,6 +5389,9 @@ function parseSmartWorkText(text){
       }else if(smartSection==='broadcast_records'){
         const p=line.split(/[｜|]/).map(x=>x.trim());
         if(p.length>=3)result.broadcast_records.push({region:p[0]||'',channel:p[1]||'',start_date:p[2]||'',end_date:p[3]||'',mode:p.slice(4).join('｜')||''});
+      }else if(smartSection==='ranking_records'){
+        const p=line.split(/[｜|]/).map(x=>x.trim());
+        if(p.length>=4)result.ranking_records.push({region:p[0]||'',platform:p[1]||'',chart_name:p[2]||'',stat_date:p[3]||'',rank:p[4]||'',value:p[5]||'',note:p[6]||'',source:p.slice(7).join('｜')||''});
       }
       return;
     }
@@ -5365,6 +5403,11 @@ function parseSmartWorkText(text){
     if(['播映紀錄','播映记录','播出紀錄','播出记录','上映紀錄','上映记录'].includes(key)){
       smartSection='broadcast_records';
       if(value){const p=value.split(/[｜|]/).map(x=>x.trim());if(p.length>=3)result.broadcast_records.push({region:p[0]||'',channel:p[1]||'',start_date:p[2]||'',end_date:p[3]||'',mode:p.slice(4).join('｜')||''});}
+      return;
+    }
+    if(['榜單成績','榜单成绩','榜單紀錄','榜单记录','排名紀錄','排名记录'].includes(key)){
+      smartSection='ranking_records';
+      if(value){const p=value.split(/[｜|]/).map(x=>x.trim());if(p.length>=4)result.ranking_records.push({region:p[0]||'',platform:p[1]||'',chart_name:p[2]||'',stat_date:p[3]||'',rank:p[4]||'',value:p[5]||'',note:p[6]||'',source:p.slice(7).join('｜')||''});}
       return;
     }
     smartSection='';
@@ -5438,11 +5481,11 @@ function closeSmartPaste(){
   $('#smartPasteModal').classList.remove('show');
   $('#smartPasteModal').setAttribute('aria-hidden','true');
 }
-const RC40_WORK_SMART_FIELDS=[['title','中文名'],['aliases','別名'],['work_type','作品類型'],['work_format','作品形式'],['tags','標籤'],['creation_source','創作來源'],['original_work','原作名稱'],['original_author','原作者／作者'],['screenwriter','編劇'],['directors','導演'],['producers','監製'],['production_company','製作公司'],['producing_company','出品公司'],['contractor_company','承製公司'],['country','製作國家／地區'],['language','語言'],['subtitles','字幕'],['filming_location','拍攝地點'],['production_start','開機／製作開始'],['production_end','殺青／製作結束'],['filing_date','備案時間'],['filing_title','備案名稱'],['filing_number','備案號'],['synopsis','劇情大綱'],['actors','演員陣容'],['seasons','季度／篇章'],['platform','播放平台'],['broadcast_country','播出國家／地區'],['premiere_date','首播／上映時間'],['finale_date','完結時間'],['episode_duration','每集時間／片長'],['episode','集數'],['broadcast_records','播映／上映紀錄']];
-function rc40WorkCurrent(w,k){if(!w)return k==='tags'||k==='actors'||k==='seasons'?[]:'';if(k==='creation_source')return w.creationSource||w.creation_source||'';if(k==='original_work')return w.original_work||w.originalTitle||'';if(k==='original_author')return w.originalAuthor||w.original_author||'';if(k==='actors')return getWorkActors(w).map(a=>a.name);return w[k]??(k==='tags'||k==='seasons'?[]:'')}
-function rc40SmartText(k,v){if(k==='seasons')return (v||[]).map(s=>`${s.name||''}${s.premiere?'｜'+s.premiere:''}${s.episodes?'｜'+s.episodes:''}`).join('；')||'—';if(k==='broadcast_records')return (v||[]).map(r=>[r.region,r.channel,r.start_date,r.end_date,r.mode].filter(Boolean).join('｜')).join('；')||'—';if(Array.isArray(v))return v.join('、')||'—';return String(v||'—')}
+const RC40_WORK_SMART_FIELDS=[['title','中文名'],['aliases','別名'],['work_type','作品類型'],['work_format','作品形式'],['tags','標籤'],['creation_source','創作來源'],['original_work','原作名稱'],['original_author','原作者／作者'],['screenwriter','編劇'],['directors','導演'],['producers','監製'],['production_company','製作公司'],['producing_company','出品公司'],['contractor_company','承製公司'],['country','製作國家／地區'],['language','語言'],['subtitles','字幕'],['filming_location','拍攝地點'],['production_start','開機／製作開始'],['production_end','殺青／製作結束'],['filing_date','備案時間'],['filing_title','備案名稱'],['filing_number','備案號'],['synopsis','劇情大綱'],['actors','演員陣容'],['seasons','季度／篇章'],['platform','播放平台'],['broadcast_country','播出國家／地區'],['premiere_date','首播／上映時間'],['finale_date','完結時間'],['episode_duration','每集時間／片長'],['episode','集數'],['broadcast_records','播映／上映紀錄'],['ranking_records','榜單成績']];
+function rc40WorkCurrent(w,k){if(!w)return ['tags','actors','seasons','broadcast_records','ranking_records'].includes(k)?[]:'';if(k==='creation_source')return w.creationSource||w.creation_source||'';if(k==='original_work')return w.original_work||w.originalTitle||'';if(k==='original_author')return w.originalAuthor||w.original_author||'';if(k==='actors')return getWorkActors(w).map(a=>a.name);return w[k]??(['tags','seasons','broadcast_records','ranking_records'].includes(k)?[]:'')}
+function rc40SmartText(k,v){if(k==='seasons')return (v||[]).map(s=>`${s.name||''}${s.premiere?'｜'+s.premiere:''}${s.episodes?'｜'+s.episodes:''}`).join('；')||'—';if(k==='broadcast_records')return (v||[]).map(r=>[r.region,r.channel,r.start_date,r.end_date,r.mode].filter(Boolean).join('｜')).join('；')||'—';if(k==='ranking_records')return rc46RankingLines(v).replace(/\n/g,'；')||'—';if(Array.isArray(v))return v.join('、')||'—';return String(v||'—')}
 function rc40SmartEmpty(v){return Array.isArray(v)?!v.length:!String(v||'').trim()||/^未知$/.test(String(v).trim())}
-function renderSmartPreview(data){const w=workById(smartTargetWorkId),rows=[];let adds=0,same=0,conflicts=0,merges=0;for(const [k,label] of RC40_WORK_SMART_FIELDS){const nv=data[k];if(rc40SmartEmpty(nv))continue;const ov=rc40WorkCurrent(w,k),oldText=rc40SmartText(k,ov),newText=rc40SmartText(k,nv),eq=oldText===newText,blank=rc40SmartEmpty(ov),merge=['actors','tags','broadcast_records'].includes(k)&&!blank&&!eq;let checked=false,state='';if(eq){same++;state='相同'}else if(blank){adds++;checked=true;state='補入空白'}else if(merge){merges++;checked=true;state='合併去重'}else{conflicts++;state='資料衝突，未勾選'}rows.push(`<div class="actor-smart-row ${eq?'same':''}"><input class="work-smart-check" type="checkbox" data-field="${k}" ${checked?'checked':''}><div class="field">${label}</div><div class="old">${esc(oldText)}</div><div class="arrow">${eq?'＝':'→'}</div><div class="new">${esc(newText)} <span class="meta">${state}</span></div></div>`)}$('#smartPastePreview').innerHTML=`<div class="actor-smart-status ${conflicts?'warn':'ok'}">已辨識 ${rows.length} 個欄位：補空白 ${adds}、安全合併 ${merges}、相同 ${same}、衝突 ${conflicts}。衝突欄位不會自動覆蓋，「未知」不會套入。</div><div class="actor-smart-row head"><span>套用</span><span>欄位</span><span>目前資料</span><span></span><span>辨識結果</span></div>${rows.join('')}`;$('#smartPasteApplyBlankBtn').disabled=!adds;$('#smartPasteApplyBtn').disabled=!rows.length&&!rc39SmartImages.work.length}
+function renderSmartPreview(data){const w=workById(smartTargetWorkId),rows=[];let adds=0,same=0,conflicts=0,merges=0;for(const [k,label] of RC40_WORK_SMART_FIELDS){const nv=data[k];if(rc40SmartEmpty(nv))continue;const ov=rc40WorkCurrent(w,k),oldText=rc40SmartText(k,ov),newText=rc40SmartText(k,nv),eq=oldText===newText,blank=rc40SmartEmpty(ov),merge=['actors','tags','broadcast_records','ranking_records'].includes(k)&&!blank&&!eq;let checked=false,state='';if(eq){same++;state='相同'}else if(blank){adds++;checked=true;state='補入空白'}else if(merge){merges++;checked=true;state='合併去重'}else{conflicts++;state='資料衝突，未勾選'}rows.push(`<div class="actor-smart-row ${eq?'same':''}"><input class="work-smart-check" type="checkbox" data-field="${k}" ${checked?'checked':''}><div class="field">${label}</div><div class="old">${esc(oldText)}</div><div class="arrow">${eq?'＝':'→'}</div><div class="new">${esc(newText)} <span class="meta">${state}</span></div></div>`)}$('#smartPastePreview').innerHTML=`<div class="actor-smart-status ${conflicts?'warn':'ok'}">已辨識 ${rows.length} 個欄位：補空白 ${adds}、安全合併 ${merges}、相同 ${same}、衝突 ${conflicts}。衝突欄位不會自動覆蓋，「未知」不會套入。</div><div class="actor-smart-row head"><span>套用</span><span>欄位</span><span>目前資料</span><span></span><span>辨識結果</span></div>${rows.join('')}`;$('#smartPasteApplyBlankBtn').disabled=!adds;$('#smartPasteApplyBtn').disabled=!rows.length&&!rc39SmartImages.work.length}
 function parseSmartPaste(){
   try{
     const rawSmartText=$('#smartPasteText').value;
@@ -5468,11 +5511,11 @@ function parseSmartPaste(){
     }else{
       smartParsed.actors=[...new Set((smartParsed.actors||[]).map(canonicalActorName).filter(Boolean))];
     }
-    if(!smartParsed.title && !smartParsed.actors.length && !smartParsed.work_type && (!rc39SmartImages.work.length||!smartTargetWorkId)){
+    if(!smartParsed.title && !smartParsed.actors.length && !smartParsed.work_type && !smartParsed.ranking_records.length && !smartParsed.broadcast_records.length && (!rc39SmartImages.work.length||!smartTargetWorkId)){
       $('#smartPastePreview').innerHTML=`<div class="meta">⚠️ ${rc39SmartImages.work.length?'建立新作品仍需提供作品名稱；圖片已保留，可補上文字後重新解析。':'沒有辨識到作品欄位，請確認欄位名稱與冒號。'}</div>`;
       $('#smartPasteApplyBtn').disabled=true;showToast(rc39SmartImages.work.length?'請補上作品名稱':'沒有辨識到作品欄位');return;
     }
-    if(smartParsed.title||smartParsed.actors.length||smartParsed.work_type)renderSmartPreview(smartParsed);
+    if(smartParsed.title||smartParsed.actors.length||smartParsed.work_type||smartParsed.ranking_records.length||smartParsed.broadcast_records.length)renderSmartPreview(smartParsed);
     else $('#smartPastePreview').innerHTML='<div class="meta">未輸入文字資料；將只套用已加入的圖片。</div>';
     $('#smartPasteApplyBtn').disabled=false;
   }catch(err){
@@ -5505,7 +5548,7 @@ async function applySmartPaste(mode='selected'){
   const d=smartParsed;
   const selected=new Set([...$$('#smartPastePreview .work-smart-check')].filter(x=>x.checked).map(x=>x.dataset.field));
   const should=k=>{if(rc40SmartEmpty(d[k]))return false;const old=rc40WorkCurrent(w,k);return mode==='blank'?rc40SmartEmpty(old):selected.has(k)};
-  const conflictSelected=RC40_WORK_SMART_FIELDS.filter(([k])=>selected.has(k)&&!rc40SmartEmpty(rc40WorkCurrent(w,k))&&!['actors','tags'].includes(k)&&rc40SmartText(k,rc40WorkCurrent(w,k))!==rc40SmartText(k,d[k])).map(([,label])=>label);
+  const conflictSelected=RC40_WORK_SMART_FIELDS.filter(([k])=>selected.has(k)&&!rc40SmartEmpty(rc40WorkCurrent(w,k))&&!['actors','tags','broadcast_records','ranking_records'].includes(k)&&rc40SmartText(k,rc40WorkCurrent(w,k))!==rc40SmartText(k,d[k])).map(([,label])=>label);
   if(mode==='selected'&&conflictSelected.length&&!confirm(`以下既有欄位將被更新：${conflictSelected.join('、')}。\n\n未勾選欄位會保留原資料，確定套用？`))return;
   if(should('title'))w.title=canonicalWorkTitle(d.title);
   if(should('aliases'))w.aliases=d.aliases;if(should('work_type'))w.work_type=d.work_type;if(should('work_format'))w.work_format=v210NormalizeFormat(d.work_format);
@@ -5514,6 +5557,7 @@ async function applySmartPaste(mode='selected'){
   if(should('creation_source'))w.creationSource=d.creation_source;if(should('original_work')){w.original_work=d.original_work;w.originalTitle=d.original_work}if(should('original_author')){w.originalAuthor=canonicalDbText(d.original_author);w.original_author=w.originalAuthor;}
   ['screenwriter','directors','producers','production_company','producing_company','contractor_company','country','language','subtitles','filming_location','production_start','production_end','filing_date','filing_title','filing_number','synopsis','platform','broadcast_country','premiere_date','finale_date','episode_duration','episode'].forEach(k=>{if(should(k))w[k]=d[k]});
   if(should('broadcast_records')){const merged=[...(w.broadcast_records||[]),...(d.broadcast_records||[])],seen=new Set();w.broadcast_records=merged.filter(r=>{const key=[r.region,r.channel,r.start_date,r.end_date,r.mode].map(x=>String(x||'').trim()).join('|');if(seen.has(key))return false;seen.add(key);return true})}
+  if(should('ranking_records'))w.ranking_records=rc46MergeRankings(w.ranking_records,d.ranking_records);
   if(w.creationSource==='原創劇本'){w.original_work='';w.originalTitle='';w.originalAuthor='';w.original_author='';w.original='原創劇本';}
   if(should('episode')&&d.episode_note){
     const note=`集數備註：${d.episode_note}`;
@@ -8500,8 +8544,10 @@ ${clues || '待查作品：請依我接下來提供的劇名查證'}
 5. 不得單純依演員性別推定角色定位；若只能確認參演，角色名及定位填「未知」，但仍須保留該演員。
 6. 多值欄位一律使用全形逗號（，）分隔；日期優先使用 YYYY年M月D日，只能確認年份時可只寫年份。
 7. 微短劇不必輸出沒有意義的電視播映資料；電影不輸出集數與每集時間；電視劇／網路劇如有多地區或多平台播出，必須逐筆輸出播映紀錄。
-8. 「未知」僅代表查無可靠資料，不能用來覆蓋使用者既有資料。不要加入寒暄、分析過程、引用編號、Markdown 表格、來源說明或額外段落。
-9. 可以使用 Markdown 粗體欄位名稱，但不得改變欄位名稱。先輸出共用欄位，再依作品形式輸出適用的專用欄位；不適用欄位省略。
+8. 榜單成績與播映紀錄必須分開。榜單成績僅記錄可查證的榜單平台、榜單名稱、統計日期、名次或數值；不得把「第X名」寫入播出方式。不同日期或不同榜單須分列，沒有榜單資料則省略整段。
+9. 榜單資料來源請填可直接開啟的原始網址；若只有來源名稱但沒有網址，可填來源名稱。無法確認榜單日期、名稱或名次時不得猜測。
+10. 「未知」僅代表查無可靠資料，不能用來覆蓋使用者既有資料。不要加入寒暄、分析過程、引用編號、Markdown 表格、來源說明或額外段落。
+11. 可以使用 Markdown 粗體欄位名稱，但不得改變欄位名稱。先輸出共用欄位，再依作品形式輸出適用的專用欄位；不適用欄位省略。
 
 【輸出格式】
 * **中文名**：[劇名]
@@ -8522,6 +8568,8 @@ ${clues || '待查作品：請依我接下來提供的劇名查證'}
   * [演員姓名]｜[演出定位]｜飾 [角色名]
   * [演員姓名]｜[演出定位]｜飾 [角色名]
 * **劇情簡介**：[精簡整理主要劇情；無可靠資料則寫「未知」]
+* **榜單成績**：
+  * [地區]｜[榜單平台]｜[榜單名稱]｜[統計日期]｜[名次]｜[成績數值或留空]｜[備註或留空]｜[資料來源網址或名稱]
 
 【微短劇適用欄位】
 * **網路播放平台**：[平台A，平台B]
@@ -8688,6 +8736,8 @@ const WORK_STANDARD_FORMAT=`中文名：
 集數：
 播映紀錄：
   地區｜平台／頻道｜開始日期｜結束日期｜播出方式或更新規則
+榜單成績：
+  地區｜榜單平台｜榜單名稱｜統計日期｜名次｜成績數值｜備註｜資料來源
 片長：
 上映時間：
 上映地區：
@@ -8976,5 +9026,23 @@ function rc27UpgradeWorkDetailCast(){
 }
 /* RC28: RC27 late cast decorator disabled */
 /* RC28: native openWorkView rendering used */
+</script>
+<script id="rc46-ranking-module">
+/* ================= RC46 Ranking Records ================= */
+function rc46MigrateBroadcastRankings(){
+  const source=$('#workEditBroadcastRecords'),target=$('#workEditRankingRecords');
+  if(!source||!target)return;
+  const records=rc42ParseBroadcastLines(source.value),detected=[],remaining=[];
+  records.forEach(r=>{const rows=rc46RankingFromBroadcast(r);if(rows.length)detected.push(...rows);else remaining.push(r)});
+  if(!detected.length){showToast('沒有在播映紀錄中找到明確的榜單名次');return;}
+  const preview=detected.slice(0,8).map(r=>`${r.stat_date||'未填日期'}｜${r.platform||'未填平台'}｜${r.chart_name}｜${r.rank}`).join('\n');
+  const extra=detected.length>8?`\n…另有 ${detected.length-8} 筆`:'';
+  if(!confirm(`辨識到 ${detected.length} 筆榜單成績：\n\n${preview}${extra}\n\n確定移至「榜單成績」嗎？原播映紀錄只有成功辨識的列會移除。`))return;
+  const merged=rc46MergeRankings(rc46ParseRankingLines(target.value),detected);
+  target.value=rc46RankingLines(merged);
+  source.value=rc42BroadcastLines(remaining);
+  showToast(`已移入 ${detected.length} 筆榜單成績，請確認後儲存`);
+}
+document.addEventListener('DOMContentLoaded',()=>$('#rc46MigrateRankings')?.addEventListener('click',rc46MigrateBroadcastRankings));
 </script></body>
 </html>
