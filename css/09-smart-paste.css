@@ -1,0 +1,262 @@
+/* Smart paste dialogs (work and actor). */
+
+.smart-paste-card {
+  width: min(850px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+.smart-paste-text {
+  min-height: 260px;
+  resize: vertical;
+  line-height: 1.7;
+}
+.smart-preview {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--soft);
+}
+#smartPasteModal .modal-card {
+  opacity: 1;
+}
+#smartPasteModal h2 {
+  opacity: 1;
+  color: var(--text);
+  filter: none;
+  mix-blend-mode: normal;
+  text-shadow: none;
+}
+#smartPasteModal .dialog-head {
+  opacity: 1;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 15px;
+}
+#smartPasteModal .smart-paste-card {
+  width: min(850px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--panel, #fff);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+#smartPasteModal .dialog-head h2 {
+  margin: 0;
+  color: var(--text);
+  opacity: 1;
+}
+#smartPasteModal .smart-paste-text {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+.actor-smart-dialog {
+  width: min(900px, calc(100vw - 28px));
+  max-height: 90vh;
+  overflow: auto;
+}
+.actor-smart-current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+.actor-smart-current > span:first-child {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.actor-smart-input {
+  min-height: 230px;
+  resize: vertical;
+  line-height: 1.65;
+}
+.actor-smart-toolbar {
+  margin-top: 10px;
+}
+.actor-smart-status {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #f2efff;
+  color: #4c3ca6;
+  font-size: 13px;
+}
+.actor-smart-status.warn {
+  background: #fff7e8;
+  color: #8a5b00;
+}
+.actor-smart-status.ok {
+  background: #edf9f2;
+  color: #17683a;
+}
+.actor-smart-preview {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.actor-smart-row {
+  display: grid;
+  grid-template-columns: 34px 118px minmax(0, 1fr) 34px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.actor-smart-row:last-child {
+  border-bottom: 0;
+}
+.actor-smart-row.head {
+  background: var(--soft);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.actor-smart-row .field {
+  font-weight: 800;
+}
+.actor-smart-row .old {
+  color: var(--muted);
+}
+.actor-smart-row .new {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.actor-smart-row .arrow {
+  text-align: center;
+  color: var(--muted);
+}
+.actor-smart-row.same .new {
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .actor-smart-row {
+    grid-template-columns: 30px 90px 1fr;
+  }
+  .actor-smart-row.head {
+    display: none;
+  }
+  .actor-smart-row .old,
+  .actor-smart-row .arrow {
+    display: none;
+  }
+}
+
+.actor-smart-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.actor-smart-guide {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.actor-smart-guide pre {
+  margin: 0;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 280px;
+  overflow: auto;
+  font:
+    12px/1.65 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  background: var(--card);
+}
+.actor-smart-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--line);
+}
+.smart-images {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--soft);
+}
+.smart-image-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.smart-image-head .meta {
+  line-height: 1.55;
+}
+.smart-image-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.smart-image-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+.smart-image-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.smart-image-card.actor img {
+  aspect-ratio: 3/4;
+}
+.smart-image-card .smart-remove {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+}
+.smart-image-card label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+.smart-image-info {
+  padding: 8px;
+  font-size: 11px;
+}
+.smart-image-empty {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+#smartPasteGuide {
+  margin: 10px 0 12px;
+}
+#smartPasteGuide pre {
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
