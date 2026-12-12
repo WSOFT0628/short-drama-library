@@ -280,7 +280,7 @@ function loadData() {
     .map(normalizeActor)
     .filter(a => a.name);
   historyData = safeParse(localStorage.getItem(KEY_HISTORY) || '[]', []);
-  // V3.6.0 RC2: 非破壞性演員索引修復。
+  // 非破壞性演員索引修復：演員清單遺失時，從作品關聯重建。
   // 正常情況完全沿用 sdn_v2_actors；只有主檔為空、作品仍保有演員姓名時才重建索引。
   if (!actors.length && Array.isArray(historyData) && historyData.length) {
     const recovered = new Map();
@@ -300,7 +300,7 @@ function loadData() {
     if (recovered.size) {
       actors = [...recovered.values()];
       localStorage.setItem(KEY_ACTORS, JSON.stringify(actors));
-      console.info(`[V3.6.0 RC2] 已由作品關聯修復 ${actors.length} 筆演員索引`);
+      console.info(`[actors] 已由作品關聯修復 ${actors.length} 筆演員索引`);
     }
   }
   settings = {
