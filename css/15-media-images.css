@@ -1,0 +1,225 @@
+/* Media sources, image library and image viewer. */
+
+.media-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px 110px 120px auto;
+  gap: 8px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .media-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .media-grid .url-field {
+    grid-column: 1/-1;
+  }
+}
+
+.media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+}
+.media-main {
+  min-width: 0;
+}
+.media-url {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+.media-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.media-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .media-actions {
+    justify-content: flex-start;
+  }
+}
+
+.media-play-btn {
+  white-space: nowrap;
+}
+.media-empty {
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.image-toolbar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+@media (max-width: 620px) {
+  .image-toolbar > * {
+    width: 100%;
+  }
+}
+
+.image-drop-zone {
+  padding: 18px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  background: var(--soft);
+  color: var(--muted);
+  cursor: pointer;
+}
+.image-drop-zone.drag {
+  border-color: var(--accent);
+  background: #eaf2ff;
+}
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 13px;
+  margin-top: 14px;
+}
+
+@media (max-width: 620px) {
+  .image-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.image-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.image-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  background: #111;
+  cursor: zoom-in;
+}
+.image-body {
+  padding: 10px;
+}
+.image-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.image-actions button {
+  padding: 7px 9px;
+}
+.poster-mark {
+  display: inline-flex;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 11px;
+}
+.image-empty {
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+.lightbox-close {
+  right: 22px;
+  top: 18px;
+}
+.lightbox-prev {
+  left: 22px;
+  top: 50%;
+}
+.lightbox-next {
+  right: 22px;
+  top: 50%;
+}
+#imageViewerLightbox.actor-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: rgba(8, 12, 24, 0.92);
+  padding: 60px;
+  z-index: 12000;
+  align-items: center;
+  justify-content: center;
+}
+#imageViewerLightbox.actor-lightbox.show {
+  display: flex;
+}
+#imageViewerLightbox.actor-lightbox > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 86vh;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#imageViewerLightbox.actor-lightbox > button {
+  width: auto;
+  height: auto;
+  min-width: 48px;
+  position: absolute;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+#imageViewerLightbox .lightbox-close {
+  right: 22px;
+  top: 18px;
+  left: auto;
+}
+#imageViewerLightbox .lightbox-prev {
+  left: 22px;
+  right: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#imageViewerLightbox .lightbox-next {
+  right: 22px;
+  left: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 620px) {
+  #imageViewerLightbox.actor-lightbox {
+    padding: 52px 14px;
+  }
+  #imageViewerLightbox .lightbox-prev {
+    left: 10px;
+  }
+  #imageViewerLightbox .lightbox-next {
+    right: 10px;
+  }
+}

@@ -1,0 +1,295 @@
+/* Header, top navigation, page headers and floating scroll buttons. */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.brand {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.brand:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 5px;
+  border-radius: 12px;
+}
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+  box-shadow: var(--shadow);
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+}
+.workspace-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.workspace-nav button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.workspace-nav button.active {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: #cfc8ff;
+}
+.workspace-nav > button,
+.app-nav-trigger {
+  min-height: 42px;
+  border-radius: 11px !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+.page-select,
+.size-select {
+  width: auto;
+  padding: 7px 30px 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+}
+.page-select {
+  min-width: 105px;
+}
+.nav-btn.active,
+.tab.active,
+[aria-selected='true'] {
+  background: #eaf2ff !important;
+  color: #1d4ed8 !important;
+  border-color: #93c5fd !important;
+}
+.app-nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 50;
+}
+
+/* Phones: one sticky, horizontally scrollable row instead of a tall button grid. */
+@media (max-width: 800px) {
+  header {
+    margin-bottom: 12px;
+  }
+  .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    border-radius: 12px;
+  }
+  .app-nav {
+    position: sticky;
+    top: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 14px;
+    padding: 8px 0;
+    background: var(--bg);
+  }
+  .app-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .app-nav > *,
+  .app-nav-trigger {
+    flex: 0 0 auto;
+  }
+  .workspace-nav > button,
+  .app-nav-trigger {
+    min-height: 38px;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+}
+
+.app-nav-group {
+  position: relative;
+}
+.app-nav-group.open > .app-nav-trigger span {
+  transform: rotate(180deg);
+}
+.app-nav-group.open > .app-nav-menu {
+  display: grid;
+  gap: 4px;
+}
+.app-nav-group.child-active > .app-nav-trigger {
+  border-color: #93c5fd !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+.app-nav-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.app-nav-trigger span {
+  font-size: 11px;
+  transition: transform 0.18s;
+}
+.app-nav-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  min-width: 190px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #dbe5f3;
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(30, 64, 175, 0.14);
+  display: none;
+  z-index: 100;
+}
+.app-nav-menu button {
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+  padding: 10px 12px;
+  border-radius: 9px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.app-nav-menu button:hover {
+  background: #eff6ff !important;
+  color: #1d4ed8;
+}
+
+/* Phones: the row scrolls sideways, so menus open as a full-width sheet under it. */
+@media (max-width: 800px) {
+  .app-nav-menu {
+    position: fixed;
+    top: var(--nav-menu-top, 110px);
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .app-nav-menu button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
+
+#pageNav {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 800px) {
+  #pageNav {
+    right: 12px;
+    bottom: 16px;
+  }
+  .float-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+.float-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: #3b82f6;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 9px 24px rgba(37, 99, 235, 0.28);
+  cursor: pointer;
+  border-radius: 50%;
+}
+.float-btn[hidden] {
+  display: none;
+}
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.page-head h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+.page-header h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .page-header {
+    flex-direction: column;
+  }
+}
+
+.page-header-copy {
+  min-width: 0;
+}
+.page-breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+.page-actions button {
+  min-height: 42px;
+  white-space: nowrap;
+}
+.page-actions .primary {
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.18);
+}
+
+@media (max-width: 760px) {
+  .page-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .page-actions button {
+    flex: 1 1 auto;
+  }
+}
+
+.edit-actions {
+  display: none;
+}
